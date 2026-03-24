@@ -1,0 +1,129 @@
+//Commands
+1️⃣ VIEW ALL RECIPES
+http://localhost:8080/recipes
+
+2️⃣ VIEW SINGLE RECIPE DETAILS
+
+Recipe_id=699b2a93dd3b173966e7bdf7
+http://localhost:8080/recipes/{recipeId}
+
+3️⃣ SEARCH BY FOOD NAME
+http://localhost:8080/recipes/search?name=paneer
+
+4️⃣ INGREDIENT QUANTITY CALCULATOR
+http://localhost:8080/recipes/{id}/quantity?members=5
+
+5️⃣ LEFTOVER BASED RECOMMENDATION
+
+
+Method: POST
+
+http://localhost:8080/recipes/recommend
+
+Body (JSON):
+
+[
+  "potato",
+  "tomato",
+  "onion"
+]
+
+
+6️⃣ TIME BASED FILTER
+http://localhost:8080/recipes/filter/time?minutes=30
+
+7️⃣ BUDGET BASED FILTER
+http://localhost:8080/recipes/filter/budget?amount=200
+
+
+🔐 REGISTERED USER FEATURES
+8️⃣ SIGNUP API
+
+Method: POST
+
+http://localhost:8080/users/signup
+
+Body:
+
+{
+  "name": "mani",
+  "email": "mani@gmail.com",
+  "password": "1234"
+}
+✔ BCrypt Encryption
+
+9️⃣ LOGIN API (JWT Authentication)
+
+Method: POST
+
+http://localhost:8080/users/login
+
+Body:
+
+{
+  "email": "mani@gmail.com",
+  "password": "1234"
+}
+
+
+🔟 ADD TOKEN IN THUNDER CLIENT
+
+Go to:
+
+Headers → Authorization
+
+Add:
+
+Bearer eyJhbGciOiJIUzI1NiJ9....
+
+Now you can access protected APIs.
+
+1️⃣1️⃣ ADD FAVORITE RECIPE ❤️
+
+Method: POST
+
+http://localhost:8080/users/favorite/{recipeId}
+
+Example:
+
+http://localhost:8080/users/favorite/699b2a93dd3b173966e7bdf7
+1️⃣2️⃣ VIEW FAVORITE RECIPES
+
+Method: GET
+
+http://localhost:8080/users/favorites
+1️⃣3️⃣ MEAL SCHEDULE PLANNER 📅
+
+User sets daily preference.
+
+Method: POST
+
+http://localhost:8080/users/schedule
+
+Body:
+
+{
+  "monday": "veg",
+  "tuesday": "non-veg",
+  "wednesday": "veg",
+  "thursday": "vegan",
+  "friday": "veg",
+  "saturday": "non-veg",
+  "sunday": "veg"
+}
+1️⃣4️⃣ PERSONALIZED FEED
+
+System automatically filters homepage based on:
+
+✔ Today's scheduled diet
+
+Example:
+
+If today = Monday
+Preference = Veg
+
+Then only Veg recipes shown.
+
+Method: GET
+
+http://localhost:8080/users/feed
